@@ -53,7 +53,7 @@ fun BusinessCard(modifier: Modifier = Modifier) {
         Image(
             painter = painterResource(R.drawable.background),
             contentDescription = null,
-            contentScale = ContentScale.Crop,
+            contentScale = ContentScale.Crop, // растягивает фон на весь экран, обрезая лишнее, сохраняя пропорции
             modifier = Modifier.fillMaxSize(),
             alpha = 5f
         )
@@ -63,13 +63,13 @@ fun BusinessCard(modifier: Modifier = Modifier) {
                 .fillMaxSize()
                 .padding(24.dp),
             verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally  // центрируют содержимое Column по вертикали и горизонтали
         ) {
             // Твоя иконка
             Image(
                 painter = painterResource(R.drawable.icon),
                 contentDescription = stringResource(R.string.icon_description),
-                modifier = Modifier.size(120.dp)
+                modifier = Modifier.size(150.dp)
             )
 
             // Имя
@@ -83,12 +83,13 @@ fun BusinessCard(modifier: Modifier = Modifier) {
             // Должность
             Text(
                 text = stringResource(R.string.my_title),
-                fontSize = 18.sp,
+                fontSize = 20.sp,
                 color = Color.White
             )
 
-            // Отступ
+            // Отступ (пустое место-распорка между элементами (здесь 24dp между должностью и телефоном))
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(24.dp))
+
 
             // Телефон
             Row(
@@ -96,14 +97,14 @@ fun BusinessCard(modifier: Modifier = Modifier) {
                 modifier = Modifier.padding(4.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Phone,
+                    imageVector = Icons.Default.Phone, //встроенная иконки Material Design
                     contentDescription = null,
                     tint = Color.Blue,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(28.dp)
                 )
                 Text(
                     text = stringResource(R.string.my_phone),
-                    fontSize = 16.sp,
+                    fontSize = 20.sp,
                     color = Color.White,
                     modifier = Modifier.padding(start = 8.dp)
                 )
@@ -115,14 +116,14 @@ fun BusinessCard(modifier: Modifier = Modifier) {
                 modifier = Modifier.padding(4.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Email,
+                    imageVector = Icons.Default.Email, //встроенная иконки Material Design
                     contentDescription = null,
                     tint = Color.Blue,
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(28.dp) //задаёт размер иконке
                 )
                 Text(
                     text = stringResource(R.string.my_email),
-                    fontSize = 16.sp,
+                    fontSize = 20.sp,
                     color = Color.White,
                     modifier = Modifier.padding(start = 8.dp)
                 )

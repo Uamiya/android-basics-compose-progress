@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Affirmations</string>
+    <string name="affirmation1">У меня всегда все по плану, просто план не тот.</string>
+    <string name="affirmation2">В жизни всегда есть две дороги. Одна первая друга - вторая.</string>
+    <string name="affirmation3">Как бы сейчас не было сейчас потом все будет было.</string>
+    <string name="affirmation4">Нет такой проблемы, которую я не мог бы создать.</string>
+    <string name="affirmation5">Делай как надо, как не надо, не делай.</string>
+    <string name="affirmation6">Ты себя недооцениваешь! Ты можешь еще хуже!</string>
+</resources>

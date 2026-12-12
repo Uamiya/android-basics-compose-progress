@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -74,6 +75,7 @@ import com.example.dessertclicker.model.Dessert
 import com.example.dessertclicker.ui.theme.DessertClickerTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.dessertclicker.ui.theme.DessertClickerViewModel
 private const val TAG = "MainActivity"
@@ -90,7 +92,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .statusBarsPadding(),
                 ) {
-                    DessertClickerApp(desserts = Datasource.dessertList)
+                    DessertClickerApp()
                 }
             }
         }
@@ -232,7 +234,7 @@ private fun shareSoldDessertsInformation(intentContext: Context, dessertsSold: I
 //}
 @Composable
 private fun DessertClickerApp(
-    desserts: List<Dessert>,
+    //desserts: List<Dessert>,
     // Подключаем ViewModel
     viewModel: DessertClickerViewModel = viewModel()
 ) {
@@ -245,10 +247,13 @@ private fun DessertClickerApp(
             val layoutDirection = LocalLayoutDirection.current
             DessertClickerAppBar(
                 onShareButtonClicked = {
+                    // При нажатии на "Поделиться" отправляем текст с нашими крутками
                     shareSoldDessertsInformation(
                         intentContext = intentContext,
-                        dessertsSold = uiState.dessertsSold, // Берем из uiState
-                        revenue = uiState.revenue              // Берем из uiState
+                        dessertsSold = uiState.wishesPulled,
+                        revenue = uiState.primogemsSpent
+//                        dessertsSold = uiState.dessertsSold, // Берем из uiState
+//                        revenue = uiState.revenue              // Берем из uiState
                     )
                 },
                 modifier = Modifier
@@ -264,12 +269,19 @@ private fun DessertClickerApp(
         }
     ) { contentPadding ->
         DessertClickerScreen(
-            revenue = uiState.revenue,
-            dessertsSold = uiState.dessertsSold,
-            dessertImageId = uiState.currentDessertImageId,
+//            revenue = uiState.revenue, // old vervion
+//            dessertsSold = uiState.dessertsSold,
+//            dessertImageId = uiState.currentDessertImageId,
+
+            revenue = uiState.primogemsSpent,
+            dessertsSold = uiState.wishesPulled,
+            // ТУТ УКАЗЫВАЕМ НАШУ КАРТИНКУ МОЛИТВЫ
+            dessertImageId = R.drawable.wish_icon,
+
             onDessertClicked = {
                 // Вместо того чтобы считать тут, просто говорим ViewModel: "Клик!"
-                viewModel.onDessertClicked()
+                //viewModel.onDessertClicked() //старое
+                viewModel.onWishClicked()
             },
             modifier = Modifier.padding(contentPadding)
         )
@@ -315,9 +327,11 @@ fun DessertClickerScreen(
 ) {
     Box(modifier = modifier) {
         Image(
-            painter = painterResource(R.drawable.bakery_back),
+            // ТУТ МЕНЯЕМ ФОН НА ТВОЙ ГЕНШИН-ФОН
+            painter = painterResource(R.drawable.genshin_background),
             contentDescription = null,
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize() // Чтобы фон заполнил весь экран
         )
         Column {
             Box(
@@ -332,6 +346,7 @@ fun DessertClickerScreen(
                         .width(dimensionResource(R.dimen.image_size))
                         .height(dimensionResource(R.dimen.image_size))
                         .align(Alignment.Center)
+                        .offset(x = 40.dp, y = 80.dp)
                         .clickable { onDessertClicked() },
                     contentScale = ContentScale.Crop,
                 )
@@ -411,6 +426,6 @@ private fun DessertsSoldInfo(dessertsSold: Int, modifier: Modifier = Modifier) {
 @Composable
 fun MyDessertClickerAppPreview() {
     DessertClickerTheme {
-        DessertClickerApp(listOf(Dessert(R.drawable.cupcake, 5, 0)))
+        DessertClickerApp()
     }
 }

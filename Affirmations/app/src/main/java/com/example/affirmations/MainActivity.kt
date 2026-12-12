@@ -33,6 +33,9 @@ import com.example.affirmations.data.Datasource
 import com.example.affirmations.model.Affirmation
 import com.example.affirmations.ui.theme.AffirmationsTheme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,6 +85,8 @@ fun AffirmationList(
     }
 }
 
+private infix fun Unit.clip(roundedCornerShape: RoundedCornerShape) {}
+
 @Composable
 fun AffirmationCard(
     affirmation: Affirmation,
@@ -94,7 +99,8 @@ fun AffirmationCard(
                 contentDescription = stringResource(affirmation.stringResourceId),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(250.dp),
+                    .height(250.dp)
+                    .clip(RoundedCornerShape(12.dp)), //topStart = 12.dp, topEnd = 12.dp
                 contentScale = ContentScale.Crop // Обрезает картинку, чтобы она заполнила область
             )
             Text(

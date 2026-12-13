@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">Genshin Wish</string>
+    <string name="choose_flavor">Choose Banner</string>
+    <string name="choose_pickup_date">Choose Wish Time</string>
+    <string name="order_summary">Wish Summary</string>
+    <string name="quantity">How many wishes?</string>
+    <string name="cancel">Cancel</string>
+    <string name="next">Next</string>
+    <string name="send">Confirm Wish</string>
+    <string name="subtotal">Subtotal: %s</string>
+
+    <!-- Вместо вкусов будут баннеры -->
+    <string name="flavor1">Character Event Wish</string>
+    <string name="flavor2">Weapon Event Wish</string>
+    <string name="flavor3">Standard Wish</string>
+
+    <!-- Вместо даты будет время суток -->
+    <string name="pickup1">Morning</string>
+    <string name="pickup2">Evening</string>
+    <string name="pickup3">3 AM (Magic Hour)</string>
+
+    <string name="wish_1">1 Wish (160 💎)</string>
+    <string name="wish_10">10 Wishes (1600 💎)</string>
+    <string name="new_wish_order">Genshin Wish Summary</string>
+    <string name="flavor">Banner</string>
+    <string name="pickup_date">Wish Time</string>
+    <!-- Обрати внимание на %1$d (для чисел) и %2$s (для текста) -->
+    <string name="order_details">Pulling %1$s times on %2$s at %3$s. Total cost: %4$s 💎</string>
+
+
+    <string name="subtotal_price">Subtotal %s💎</string>
+    <string name="total_price">Total %s</string>
+
+
+    <string name="back_button">Back</string>
+
+<!--    <item quantity="one">%d cupcake</item>-->
+<!--    <item quantity="other">%d cupcakes</item>-->
+
+</resources>

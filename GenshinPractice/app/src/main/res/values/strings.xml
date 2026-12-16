@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Genshin Practice</string>
+    <string name="element_anemo">Anemo</string>
+    <string name="element_emergency_food">Paimon</string>
+    <string name="element_pyro">Pyro</string>
+    <string name="element_gydro">Gydro</string>
+    <string name="element_crio">Cryo</string>
+    <string name="element_dendro">Dendro</string>
+    <string name="element_geo">Geo</string>
+    <string name="years_old">%1$d years old</string> <!-- Оставим для совместимости, если вдруг пригодится -->
+    <string name="character_wanderer">My Love</string>
+    <string name="character_durin">Durin</string>
+    <string name="character_nahida">Nahida</string>
+    <string name="character_emergency_food">Paimon</string>
+    <string name="character_yanfei">Yanfei</string>
+    <string name="character_amber">Amber</string>
+    <string name="character_columbina">Columbina</string>
+    <string name="character_furina">Furina</string>
+    <string name="character_layla">Layla</string>
+    <string name="character_mavuika">Mavuika</string>
+    <string name="character_ningguang">Ningguang</string>
+    <string name="character_tighnari">Tighnari</string>
+    <string name="expand_button">Show details</string>
+    <string name="collapse_button">Hide details</string>
+</resources>

@@ -40,7 +40,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.layout.fillMaxSize
 
 enum class CupcakeScreen(@StringRes val title: Int) {
     Start(title = R.string.app_name),

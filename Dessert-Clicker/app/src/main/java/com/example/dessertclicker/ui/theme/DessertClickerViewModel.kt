@@ -2,8 +2,6 @@ package com.example.dessertclicker.ui.theme
 
 
 import androidx.lifecycle.ViewModel
-import com.example.dessertclicker.data.Datasource
-import com.example.dessertclicker.model.Dessert
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
